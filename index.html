@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>月尾唔使逐個計 — 私人導師扣堂＋月費通知工具（驗證中）</title>
+<meta name="description" content="專為香港 8–30 位學生嘅私人導師：撳一下扣堂，月尾一鍵生成 WhatsApp 月費通知同收據。免費範本即刻複製，Lite HK$18/月。">
+<style>
+:root{--ink:#17202a;--muted:#5b6b7a;--accent:#0e7c5b;--accent-dark:#0a5f45;--bg:#f7f9f8;--card:#fff;--line:#e2e8e4;--warn:#fff7e6}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang HK","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+header{padding:56px 0 32px;text-align:center}
+.badge{display:inline-block;background:#e3f2ec;color:var(--accent-dark);border-radius:999px;padding:4px 14px;font-size:14px;font-weight:600}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.25;margin:18px 0 12px}
+.sub{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto}
+.cta{display:inline-block;margin:26px 8px 0;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;padding:14px 28px;border-radius:12px}
+.cta.secondary{background:#fff;color:var(--accent-dark);border:1.5px solid var(--accent)}
+.note{color:var(--muted);font-size:14px;margin-top:14px}
+section{padding:34px 0}
+h2{font-size:26px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 8px;font-size:18px}
+.card p{margin:0;color:var(--muted)}
+.step-num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;align-items:center;justify-content:center;font-weight:700;margin-bottom:10px}
+.phone{max-width:360px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:28px;padding:22px;box-shadow:0 12px 32px rgba(20,40,30,.08)}
+.phone h3{margin:0 0 14px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.row small{display:block;color:var(--muted)}
+.pill{background:#e3f2ec;color:var(--accent-dark);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:700;white-space:nowrap}
+.tpl{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.tpl pre{white-space:pre-wrap;font-family:inherit;margin:0 0 14px;background:var(--bg);border-radius:10px;padding:14px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 18px;background:var(--accent);color:#fff;cursor:pointer}
+button:active{background:var(--accent-dark)}
+.price{font-size:34px;font-weight:800}
+.price small{font-size:15px;color:var(--muted);font-weight:400}
+.card ul{margin:12px 0 0;padding-left:20px;color:var(--muted)}
+.card.featured{border:2px solid var(--accent)}
+.tag{color:var(--accent-dark);font-weight:700;font-size:14px}
+form{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.placeholder{background:var(--warn);border:1px dashed #e0b64f;border-radius:10px;padding:12px 14px;font-size:14px}
+details{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+footer{padding:36px 0 52px;color:var(--muted);font-size:14px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <span class="badge">香港私人導師專用 · 需求驗證中</span>
+  <h1>月尾唔使逐個計堂數</h1>
+  <p class="sub">專幫 8–30 位學生嘅私人導師：上完堂撳一下扣堂，月尾一鍵生成 WhatsApp 月費通知同收據。唔係成套管理系統，唔使學，唔使接 WhatsApp API。</p>
+  <a class="cta" href="#templates">免費範本即刻複製</a>
+  <a class="cta secondary" href="#interest">登記意向試用</a>
+  <p class="note">45 日全功能試用（免信用卡）· 之後永久免費 4 位學生 · Lite HK$18/月</p>
+</header>
+
+<section>
+  <h2>係咪你月尾嘅寫照？</h2>
+  <div class="grid">
+    <div class="card"><h3>逐個翻 WhatsApp 數堂</h3><p>邊個上咗幾多堂、補堂扣咗未，靠記憶同記事簿，計錯又要同家長對數。</p></div>
+    <div class="card"><h3>月費通知逐段打</h3><p>每個家長一段訊息，改名、改金額、改剩餘堂數，十幾個學生打成粒鐘。</p></div>
+    <div class="card"><h3>追學費最尷尬</h3><p>唔知邊個未交、唔好意思催；一拖就拖到下個月，時段又唔知留唔留。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>點運作？三步</h2>
+  <div class="grid">
+    <div class="card"><span class="step-num">1</span><h3>撳一下扣堂</h3><p>上完堂喺手機撳「今日上咗堂」，堂數包自動扣 1 堂，補堂照記。</p></div>
+    <div class="card"><span class="step-num">2</span><h3>月尾一鍵月結</h3><p>系統計好每位學生已上／剩餘堂數同應收學費，唔使逐個計。</p></div>
+    <div class="card"><span class="step-num">3</span><h3>貼去 WhatsApp 發</h3><p>生成好月費通知文字同 PDF 收據，你自己貼去 WhatsApp 發俾家長，完全由你控制。</p></div>
+  </div>
+  <div style="height:26px"></div>
+  <div class="phone" aria-label="產品示意">
+    <h3>今日課堂</h3>
+    <div class="row"><div>小明<small>堂數包剩 6 堂</small></div><span class="pill">已扣堂 ✓</span></div>
+    <div class="row"><div>小玲<small>堂數包剩 2 堂 · 快到期</small></div><span class="pill">今日上咗堂</span></div>
+    <div class="row"><div>阿軒<small>今期學費未交</small></div><span class="pill">生成提醒</span></div>
+    <p class="note">示意畫面，產品驗證中，未正式上線。</p>
+  </div>
+</section>
+
+<section id="templates">
+  <h2>免費範本：複製即用，唔使留電郵</h2>
+  <div class="tpl">
+    <h3>月費通知（溫和版）</h3>
+    <pre id="tpl1">{家長稱呼}你好，{學生暱稱}今個月上咗 {已上堂數} 堂，仲剩 {剩餘堂數} 堂。
+今期學費 HK${金額}，麻煩喺 {到期日} 前以 {收款方式} 付款，付款後回覆截圖就得，謝謝！</pre>
+    <button type="button" data-copy="tpl1">複製範本</button>
+  </div>
+  <div class="tpl">
+    <h3>追學費（第一次提醒）</h3>
+    <pre id="tpl2">{家長稱呼}你好，溫馨提示：{學生暱稱}今期學費 HK${金額} 原定 {到期日} 到期，可能你忙未處理。
+方便時以 {收款方式} 付款就得；如果時間上有困難，直接話我知，我哋再安排。謝謝！</pre>
+    <button type="button" data-copy="tpl2">複製範本</button>
+  </div>
+  <p class="note">貼士：通知寫明剩餘堂數，家長最少爭拗；追數第一次用提醒語氣，第二次先講保留時段。</p>
+</section>
+
+<section>
+  <h2>定價：低到唔使諗</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">先試清楚</span>
+      <div class="price">HK$0</div>
+      <ul>
+        <li>45 日 Lite 全功能試用，免信用卡，20 位學生</li>
+        <li>試用後永久免費 4 位活躍學生</li>
+        <li>扣堂、月費通知、資料匯出照用</li>
+      </ul>
+    </div>
+    <div class="card featured">
+      <span class="tag">主推 · 大部分導師夠用</span>
+      <div class="price">HK$18<small>/月，或 HK$168/年</small></div>
+      <ul>
+        <li>20 位活躍學生</li>
+        <li>一鍵批量月結＋欠費名單</li>
+        <li>無水印 PDF 收據</li>
+        <li>平均每日唔使 HK$0.5，一堂學費嘅十分之一都唔使</li>
+      </ul>
+    </div>
+    <div class="card">
+      <span class="tag">學生多啲</span>
+      <div class="price">HK$28<small>/月，或 HK$268/年</small></div>
+      <ul>
+        <li>50 位活躍學生</li>
+        <li>自訂範本、收據標誌／簽名</li>
+        <li>歷史紀錄不限</li>
+      </ul>
+    </div>
+  </div>
+  <p class="note">月付隨時取消；年付首 14 日可全額退款。唔設 setup fee，唔收每訊息費用，家長端免費。</p>
+</section>
+
+<section id="interest">
+  <h2>登記意向：免費試一次人手月結</h2>
+  <p>產品未上線。驗證期我哋會邀請幾位導師，免費人手幫你做一次月結（24 小時內交通知文字＋收據草稿），睇下係咪真係慳到時間。</p>
+  <form id="interest-form">
+    <div class="placeholder">意向登記表單佔位：正式收集渠道確認後先啟用。呢個本地預覽版唔會傳送或儲存任何資料。</div>
+    <label for="name">點稱呼你？</label>
+    <input id="name" name="name" autocomplete="name" placeholder="例如：陳老師">
+    <label for="students">而家有幾多位活躍學生？</label>
+    <select id="students" name="students">
+      <option>4 位或以下</option>
+      <option selected>5–10 位</option>
+      <option>11–20 位</option>
+      <option>21–30 位</option>
+      <option>31 位以上</option>
+    </select>
+    <label for="pain">月結最煩係邊 part？（可選）</label>
+    <textarea id="pain" name="pain" rows="3" placeholder="例如：逐個數堂、追學費、補堂記錄……"></textarea>
+    <div style="height:16px"></div>
+    <button type="submit">登記意向（佔位，未啟用）</button>
+    <p class="note" id="form-msg" role="status"></p>
+  </form>
+</section>
+
+<section>
+  <h2>私隱承諾</h2>
+  <div class="grid">
+    <div class="card"><h3>只存最少資料</h3><p>學生暱稱、堂數、金額就夠。唔收家長電話、學校、身份證，學生全名都唔使。</p></div>
+    <div class="card"><h3>唔自動發訊息</h3><p>工具只生成文字，發唔發、幾時發，由你自己貼去 WhatsApp 決定。</p></div>
+    <div class="card"><h3>資料永遠攞得走</h3><p>CSV 匯出永遠免費，唔到期刪資料，唔賣資料，唔設廣告。</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>常見問題</h2>
+  <details><summary>係 App 定網站？</summary><p>手機優先 Web App，用瀏覽器開就得，可加到主畫面當 App 用，唔使下載安裝。</p></details>
+  <details><summary>同免費管理系統有咩分別？</summary><p>我哋只做扣堂＋月結＋通知一件事，唔使學成套系統、唔使接 WhatsApp API，今日登記今日用到。Lite HK$18/月。</p></details>
+  <details><summary>試用完唔俾錢會點？</summary><p>自動降級做永久免費版，保留 4 位活躍學生；其餘資料唯讀歸檔，唔刪除，隨時匯出，升級即恢復。</p></details>
+  <details><summary>而家可以俾錢訂閱嗎？</summary><p>未得，產品驗證中。先登記意向，達到驗證門檻先開發同收款；未上線唔會收你錢。</p></details>
+</section>
+</div>
+<footer>
+  <div class="wrap">私人導師扣堂＋月費通知工具 · 需求驗證中 · 香港<br>呢頁係本地預覽，未正式公開發布。</div>
+</footer>
+<script>
+document.querySelectorAll("[data-copy]").forEach(function(btn){
+  btn.addEventListener("click",function(){
+    var text=document.getElementById(btn.dataset.copy).innerText;
+    function done(){btn.textContent="已複製 ✓";setTimeout(function(){btn.textContent="複製範本";},1800);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done).catch(done);}
+    else{var ta=document.createElement("textarea");ta.value=text;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();done();}
+  });
+});
+document.getElementById("interest-form").addEventListener("submit",function(e){
+  e.preventDefault();
+  document.getElementById("form-msg").textContent="表單佔位，未啟用收集；你填嘅資料無傳送、無儲存。正式渠道確認後會再公布。";
+});
+</script>
+</body>
+</html>
